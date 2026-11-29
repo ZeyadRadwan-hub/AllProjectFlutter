@@ -1,0 +1,31 @@
+import 'package:beginner_v1dot1/HomeScreen.dart';
+import 'package:beginner_v1dot1/RadomUserScreens_API/Provider/RandomUsers_Provider.dart';
+import 'package:beginner_v1dot1/ToDoListApp/Provider/ToDoListProvider.dart';
+import 'package:beginner_v1dot1/WheatherApp/Provider/LoginProvider.dart';
+import 'package:beginner_v1dot1/WheatherApp/Provider/SignUpProvider.dart';
+import 'package:beginner_v1dot1/WheatherApp/Provider/WeatherProvider.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => RandomusersProvider()),
+        ChangeNotifierProvider(create: (context) => Loginprovider()),
+        ChangeNotifierProvider(create: (context) => Signupprovider()),
+        ChangeNotifierProvider(create: (context) => Weatherprovider()),
+        ChangeNotifierProvider(create: (context) => Todolistprovider()),
+      ],
+      child: MaterialApp(debugShowCheckedModeBanner: false, home: Homescreen()),
+    );
+  }
+}
