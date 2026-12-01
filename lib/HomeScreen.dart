@@ -1,4 +1,5 @@
 import 'package:beginner_v1dot1/DemoScreens/SignUp.dart';
+import 'package:beginner_v1dot1/E-commerce/UI/SignupscreenEcomm.dart';
 import 'package:beginner_v1dot1/RadomUserScreens_API/UI/GetRandomUser.dart';
 import 'package:beginner_v1dot1/WheatherApp/UI/SignUpScreen.dart';
 import 'package:flutter/material.dart';
@@ -61,6 +62,19 @@ class Homescreen extends StatelessWidget {
                       );
                     },
                     child: Text('Weather App'),
+                  ),
+                  const SizedBox(height: 15, width: 15),
+
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => SignupscreenEcomm(),
+                        ),
+                      );
+                    },
+                    child: Text('E-commerce'),
                   ),
                 ],
               ),

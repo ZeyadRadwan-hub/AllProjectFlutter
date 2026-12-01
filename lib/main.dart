@@ -1,3 +1,6 @@
+import 'package:beginner_v1dot1/E-commerce/Provider/AuthProvider.dart';
+import 'package:beginner_v1dot1/E-commerce/Provider/CartProvider.dart';
+import 'package:beginner_v1dot1/E-commerce/Provider/ProductsProvider%20(1).dart';
 import 'package:beginner_v1dot1/HomeScreen.dart';
 import 'package:beginner_v1dot1/RadomUserScreens_API/Provider/RandomUsers_Provider.dart';
 import 'package:beginner_v1dot1/ToDoListApp/Provider/ToDoListProvider.dart';
@@ -24,6 +27,9 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => Signupprovider()),
         ChangeNotifierProvider(create: (context) => Weatherprovider()),
         ChangeNotifierProvider(create: (context) => Todolistprovider()),
+        ChangeNotifierProvider(create: (context) => Authprovider()),
+        ChangeNotifierProvider(create: (context) => Cartprovider()),
+        ChangeNotifierProvider(create: (context) => Productsprovider()),
       ],
       child: MaterialApp(debugShowCheckedModeBanner: false, home: Homescreen()),
     );

@@ -20,9 +20,9 @@ class TodolistUi extends StatelessWidget {
             return const Center(child: CircularProgressIndicator());
           }
           return ListView.builder(
-            itemCount: ProviderObject.taskModel.,
-            itemBuilder: 
-          )
+            itemCount: ProviderObject.taskModel!.todoList.length,
+            itemBuilder: (context, index) {},
+          );
         },
       ),
     );
