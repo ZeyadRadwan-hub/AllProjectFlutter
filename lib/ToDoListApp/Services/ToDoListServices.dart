@@ -1,66 +1,38 @@
-import 'package:beginner_v1dot1/ToDoListApp/Model/ActionTaskModel.dart';
-import 'package:beginner_v1dot1/ToDoListApp/Model/TaskModel.dart';
+import 'package:beginner_v1dot1/ToDoListApp/Model/ToDoListModel.dart';
 import 'package:dio/dio.dart';
 
 class Todolistservices {
-  static Dio dio = Dio(
-    BaseOptions(baseUrl: 'https://mytodoapi.runasp.net/api/TodoItems/'),
-  );
-
-  static Future<TaskModel> getdata() async {
-    try {
-      Response respone = await dio.get('');
-      return TaskModel.fromJson(respone.data);
-    } on DioException catch (error) {
-      throw Exception(error);
-    } catch (e) {
-      throw Exception(e);
-    }
+  static Dio dio = Dio();
+  static Future<Todolistmodel> getTasks() async {
+    Response response = await dio.get(
+      'https://mytodoapi.runasp.net/api/TodoItems',
+    );
+    return Todolistmodel.fromJson(response.data);
   }
 
-  static Future<ActionTaskModel> createData({
-    required String title,
-    String? description,
-  }) async {
-    try {
-      Response response = await dio.post(
-        '',
-        data: {"title": title, "description": description},
-      );
-      return ActionTaskModel.fromJson(response.data);
-    } on DioException catch (error) {
-      throw Exception(error);
-    } catch (error) {
-      throw Exception(error);
-    }
+  static Future<Todolistmodel> createTask({required String title}) async {
+    Response response = await dio.post(
+      'https://mytodoapi.runasp.net/api/TodoItems',
+      data: {'title': title},
+    );
+    return Todolistmodel.fromJson(response.data);
   }
 
-  static Future<ActionTaskModel> updateData({
+  static Future<Todolistmodel> updateTask({
     required int id,
     required String title,
-    String? description,
   }) async {
-    try {
-      Response response = await dio.put(
-        '/$id',
-        data: {"id": id, "title": title, "description": description},
-      );
-      return ActionTaskModel.fromJson(response.data);
-    } on DioException catch (error) {
-      throw Exception(error);
-    } catch (error) {
-      throw Exception(error);
-    }
+    Response response = await dio.put(
+      'https://mytodoapi.runasp.net/api/TodoItems/${id}',
+      data: {'title': title},
+    );
+    return Todolistmodel.fromJson(response.data);
   }
 
-  static Future<ActionTaskModel> deleteData({required int id}) async {
-    try {
-      Response response = await dio.delete('/$id', data: {"id": id});
-      return ActionTaskModel.fromJson(response.data);
-    } on DioException catch (error) {
-      throw Exception(error);
-    } catch (error) {
-      throw Exception(error);
-    }
+  static Future<Todolistmodel> deleteTask({required int id}) async {
+    Response response = await dio.delete(
+      'https://mytodoapi.runasp.net/api/TodoItems/${id}',
+    );
+    return Todolistmodel.fromJson(response.data);
   }
 }

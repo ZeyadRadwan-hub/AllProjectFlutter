@@ -1,7 +1,10 @@
 import 'package:beginner_v1dot1/DemoScreens/SignUp.dart';
 import 'package:beginner_v1dot1/E-commerce/UI/SignupscreenEcomm.dart';
+import 'package:beginner_v1dot1/NewsApp_Filtration/UI/ButtomsScreen.dart';
 import 'package:beginner_v1dot1/RadomUserScreens_API/UI/GetRandomUser.dart';
+import 'package:beginner_v1dot1/ToDoListApp/UI/TodolistScreen.dart';
 import 'package:beginner_v1dot1/WheatherApp/UI/SignUpScreen.dart';
+import 'package:beginner_v1dot1/librarySystem/UI/LoginScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:beginner_v1dot1/RadomUserScreens_API/Provider/RandomUsers_Provider.dart';
 
@@ -75,6 +78,46 @@ class Homescreen extends StatelessWidget {
                       );
                     },
                     child: Text('E-commerce'),
+                  ),
+
+                  const SizedBox(height: 15, width: 15),
+
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => Loginscreen()),
+                      );
+                    },
+                    child: Text('Library'),
+                  ),
+
+                  const SizedBox(height: 15, width: 15),
+
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => Buttomsscreen(),
+                        ),
+                      );
+                    },
+                    child: Text('News App Filtration'),
+                  ),
+
+                  const SizedBox(height: 15, width: 15),
+
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => Todolistscreen(),
+                        ),
+                      );
+                    },
+                    child: Text('To Do List'),
                   ),
                 ],
               ),
